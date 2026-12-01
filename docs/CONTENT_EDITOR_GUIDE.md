@@ -30,7 +30,7 @@ One entry per video clip. Each entry has:
 - **status** — `placeholder` while the clip is stand-in content; set to `ready` once it is a real YouTube video, and the tile shows that video's own thumbnail
 
 ### Services
-One entry per service offering. Each has a title, blurb, icon, order, and visible flag.
+One entry per service offering. Each has a title, blurb, icon, order, and visible flag. The icon is one of these names: `video`, `camera`, `calendar`, `plane`, `repeat`, `box`, `mail`, or `star` (any other value shows the star).
 
 ### Testimonials
 Client quotes. Each has a quote, attribution, and a visible flag. Set `visible: false` to keep a quote in the system without showing it yet.

@@ -230,7 +230,7 @@ collections:
     fields:
       - { label: "Title", name: title, widget: string }
       - { label: "Description", name: blurb, widget: text }
-      - { label: "Icon token (optional)", name: icon, widget: string, required: false }
+      - { label: "Icon (optional)", name: icon, widget: string, required: false, hint: "video, camera, calendar, plane, repeat, box, mail, or star" }
       - { label: "Order", name: order, widget: number, value_type: int }
       - { label: "Visible", name: visible, widget: boolean, default: true }
 

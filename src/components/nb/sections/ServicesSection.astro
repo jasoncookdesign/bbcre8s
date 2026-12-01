@@ -1,22 +1,16 @@
 ---
 /*
   §6 Services — reads `services`, visible-only, sorted by order.
-  The icon token on each service maps to a decorative glyph in the square
-  block (aria-hidden); unknown tokens fall back to a neutral mark.
+  The icon name on each service picks a decorative line icon (aria-hidden);
+  unknown names fall back to a neutral mark.
 */
 import { getCollection } from "astro:content";
+import Icon from "@components/brand/Icon.astro";
 
 const services = (await getCollection("services"))
   .filter((s) => s.data.visible)
   .sort((a, b) => a.data.order - b.data.order);
 
-const iconGlyph: Record<string, string> = {
-  video: "🎬",
-  camera: "📷",
-  calendar: "🎪",
-  plane: "✈️",
-  repeat: "📅",
-};
 ---
 
 <section class="services-section" id="services" aria-label="Services">
@@ -32,7 +26,7 @@ const iconGlyph: Record<string, string> = {
     <div class="services-grid">
       {services.map((service) => (
         <div class="service-card">
-          <div class="service-icon" aria-hidden="true">{iconGlyph[service.data.icon ?? ""] ?? "✦"}</div>
+          <div class="service-icon" aria-hidden="true"><Icon name={service.data.icon} /></div>
           <h3 class="service-name">{service.data.title}</h3>
           <p class="service-desc">{service.data.blurb}</p>
         </div>
