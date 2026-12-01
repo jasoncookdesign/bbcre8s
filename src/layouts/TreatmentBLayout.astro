@@ -4,10 +4,11 @@
   Session 2 cutover (2026-06-14): now the canonical layout for bbcre8s.com.
   Accepts `indexable` prop — false (default) emits noindex (for /v2 remnant
   and supporting pages); true emits standard index/follow for the root.
-  Fonts: Google Fonts (Space Grotesk + Manrope) kept per CEO decision.
+  Typefaces, icons, and the share image come from BrandHead.
 */
 import "@styles/nb-tokens.css";
 import "@styles/nb-base.css";
+import BrandHead from "@components/brand/BrandHead.astro";
 import NbHeader from "@components/nb/nav/NbHeader.astro";
 import NbFooter from "@components/nb/nav/NbFooter.astro";
 
@@ -20,7 +21,7 @@ interface Props {
 
 const siteUrl = import.meta.env.SITE ?? "https://bbcre8s.com";
 const {
-  title = "Bella B Creates — UGC · Travel · Events · Lifestyle",
+  title = "BB Cre8s — UGC · Travel · Events · Lifestyle",
   description = "Authentic, video-first UGC and event content that helps brands connect, engage, and convert — backed by 10+ years of real event production.",
   pathname,
   indexable = false,
@@ -35,20 +36,14 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#FAF3EE" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Display: Space Grotesk · Body: Manrope (Session 2: move to self-hosted) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <BrandHead />
     <meta name="robots" content={indexable ? "index, follow" : "noindex, nofollow"} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Bella B Creates" />
+    <meta property="og:site_name" content="BB Cre8s" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

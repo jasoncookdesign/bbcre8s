@@ -1,4 +1,4 @@
-# bbcre8s — Bella B Creates
+# bbcre8s — BB Cre8s
 
 A video-first UGC portfolio site built on Astro and deployed to GitHub Pages.
 

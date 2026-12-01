@@ -8,27 +8,28 @@
    ============================================================ */
 :root {
   /* ── Brand palette ── */
-  --bg:               #FFFBF7;
-  --bg-strong:        #F7EAE4;
+  --bg:               #FAF3EE;
+  --bg-strong:        #F3E3D9;
   --accent:           #7A2238;       /* Bordeaux — primary accent */
   --accent-strong:    #5E1A2C;       /* hover / active bordeaux */
-  --accent-blush:     #F6DEE0;       /* Blush */
+  --accent-blush:     #E3ACB4;       /* Blush */
   --accent-blue:      #C6A15B;       /* Gold — decorative only */
-  --accent-blue-tint: #F0E4CC;       /* Gold tint — stats band bg */
-  --nb-charcoal:      #333333;       /* the structural "black" */
-  --ink:              #3A202B;
+  --accent-blue-tint: #F3E3D9;       /* Gold tint — stats band bg */
+  --nb-charcoal:      #4A1F2B;       /* structural lines (deep bordeaux) */
+  --ink:              #4A1F2B;
+  --ink-body:         rgba(74, 31, 43, 0.9);
   --ink-soft:         #6E4A52;
-  --ink-faint:        #9A7E84;
-  --accent-contrast:  #FBEEE6;       /* text on --accent backgrounds */
+  --ink-faint:        #7E626A;
+  --accent-contrast:  #FAF3EE;       /* text on --accent backgrounds */
   --accent-on-dark:   #E3ACB4;       /* accent-coloured text on dark surfaces (blush) */
   --ink-on-dark:      #FFFFFF;
   --ink-soft-on-dark: rgba(255, 255, 255, 0.70);
   --success:          #1D7F5F;
   --error:            #B23A48;       /* brand-aligned error red */
 
-  /* ── Typography — Space Grotesk display, Manrope body (self-hosted via Fontsource) ── */
-  --font-display: "Space Grotesk", "Archivo Black", "Helvetica Neue", sans-serif;
-  --font-body:    "Manrope", "Helvetica Neue", "Segoe UI", sans-serif;
+  /* ── Typography — Cinzel for wordmark and H1–H3, Jost for everything else ── */
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body:    "Jost", "Futura", "Helvetica Neue", sans-serif;
 
   --text-display: clamp(3.5rem, 8vw, 6rem);
   --text-h1:      clamp(2.25rem, 5vw, 3.5rem);
