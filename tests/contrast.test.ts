@@ -66,9 +66,11 @@ test("the contact cards keep a visible focus ring on the contact section", () =>
 
 test("text on blush surfaces meets 4.5:1", () => {
   const blush = token("--accent-blush");
-  for (const selector of [".error-body", ".quicklink", ".doc-updated"]) {
+  for (const selector of [".error-body", ".quicklink"]) {
     assert.ok(ratio(color(declared(selector, "color"), selector), blush) >= 4.5, selector);
   }
+  const dated = color(declared(".doc-head .doc-updated", "color"), "last updated line");
+  assert.ok(ratio(dated, background(".doc-head")) >= 4.5);
 });
 
 test("hover colors stay inside the palette", () => {
@@ -109,4 +111,18 @@ test("the send button stands out from the contact section", () => {
 
 test("secondary text is the brand ink at about 90 percent", () => {
   assert.equal(token("--ink-soft").toLowerCase(), "#5c343f");
+});
+
+test("focus rings stay visible on the dark links page", () => {
+  const ring = color(declared(".bio-wrap :focus-visible", "outline-color"), "links focus ring");
+  assert.ok(ratio(ring, token("--ink")) >= 3);
+});
+
+test("hovering a portfolio tile does not replace its focus ring", () => {
+  assert.equal(declared(".portfolio-tile:hover", "outline"), undefined);
+});
+
+test("reduced motion has no leftover button overrides", () => {
+  // Match only rules nested inside a reduced-motion block, not whatever follows it.
+  assert.doesNotMatch(css, /prefers-reduced-motion:\s*reduce\)\s*\{(?:[^{}]*\{[^{}]*\})*?[^{}]*\.btn-primary-inv:hover/);
 });
