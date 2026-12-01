@@ -18,7 +18,7 @@
   Mechanism: Astro 5 Content Layer. `astro build` (and `astro sync`) load
   every collection through these schemas and abort on the first violation.
 
-  Sections (one-page site, see knowledge/clients/bella-b-creates/page-inventory):
+  Sections (one-page site):
     1 Hero + 2 Stats band  -> `home` singleton           (file loader — single JSON object)
     3 Featured portfolio   -> `categories` + `portfolio`  (glob loader — one JSON file per entry)
     4 Brand logos          -> `brandLogos`                (glob loader — one JSON file per entry)

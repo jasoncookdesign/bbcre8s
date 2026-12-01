@@ -140,7 +140,7 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .btn:hover { transform: none !important; box-shadow: var(--shadow-hard-sm) !important; }
   .btn-primary:hover  { background: var(--accent-strong); }
-  .btn-primary-inv:hover { background: #444; }
+  .btn-primary-inv:hover { background: var(--accent-strong); }
   .btn-ghost:hover    { background: rgba(255, 255, 255, 0.15); }
   .btn-outline:hover  { background: var(--bg-strong); }
 }
@@ -681,7 +681,7 @@ a { color: inherit; text-decoration: none; }
 textarea.form-input { resize: vertical; min-height: 7rem; }
 .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
 .form-row .form-field { min-width: 0; }
-.form-error { display: none; align-items: center; gap: 0.4rem; font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; color: var(--error); text-align: left; }
+.form-error { display: none; align-items: center; gap: 0.4rem; font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; color: var(--accent-on-dark); text-align: left; }
 .form-error::before {
   content: "!";
   display: inline-flex; align-items: center; justify-content: center;
@@ -695,7 +695,7 @@ textarea.form-input { resize: vertical; min-height: 7rem; }
 }
 .form-field.has-error .form-error { display: flex; }
 .form-field.has-error .form-input { border-color: var(--error); box-shadow: 4px 4px 0 var(--error); }
-.form-field.has-error .form-input:focus { outline: 3px solid var(--error); outline-offset: 2px; box-shadow: 4px 4px 0 var(--error); }
+.form-field.has-error .form-input:focus { outline: 3px solid var(--accent-on-dark); outline-offset: 2px; box-shadow: 4px 4px 0 var(--error); }
 .contact-alt { font-family: var(--font-body); font-size: var(--text-small); color: var(--accent-contrast); opacity: 0.75; margin-top: var(--space-4); }
 .contact-alt a { color: var(--accent-contrast); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; opacity: 1; }
 .contact-alt a:hover { opacity: 0.70; }
@@ -849,4 +849,4 @@ button.contact-channel { text-align: center; width: 100%; font: inherit; cursor:
 /* ---------- FOCUS VISIBLE ---------- */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .hero :focus-visible, .brand-logos-section :focus-visible, .contact-section :focus-visible, .site-footer :focus-visible, .reel-modal :focus-visible { outline-color: var(--accent-blue); }
-.book-module :focus-visible, .contact-channel:focus-visible { outline-color: var(--accent); }
+.book-module :focus-visible { outline-color: var(--accent); }

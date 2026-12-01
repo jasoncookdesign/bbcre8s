@@ -1,7 +1,6 @@
 ---
 /*
-  TreatmentBLayout — neo-brutalist one-page shell.
-  Session 2 cutover (2026-06-14): now the canonical layout for bbcre8s.com.
+  TreatmentBLayout — the one-page site shell.
   Accepts `indexable` prop — false (default) emits noindex (for /v2 remnant
   and supporting pages); true emits standard index/follow for the root.
   Typefaces, icons, and the share image come from BrandHead.
@@ -73,7 +72,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
       </div>
     </div>
 
-    <!-- Cookie consent (GA loads only after Accept — wired in Session 2) -->
+    <!-- Cookie consent (GA loads only after Accept) -->
     <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
       <p class="cookie-title">Cookies, the honest kind.</p>
       <p class="cookie-text">
@@ -92,7 +91,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
       // wires behaviour onto elements already in the DOM.
 
       // §3 Portfolio filter chips — show/hide tiles; re-flag the first
-      // visible tile as featured (rose shadow), matching the mockup.
+      // visible tile as featured.
       function initPortfolioFilter(): void {
         const row = document.getElementById("filter-row");
         const grid = document.getElementById("portfolio-grid");
@@ -216,7 +215,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
         heroFrame?.addEventListener("click", openShowreel);
       }
 
-      // ---- Cookie consent (GA gated; wired in Session 2) ----
+      // ---- Cookie consent (GA gated) ----
       function initConsent(): void {
         const banner = document.getElementById("cookie-banner");
         if (!banner) return;
@@ -227,7 +226,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
           try { localStorage.setItem("bb-consent", v); } catch { /* ignore */ }
         };
         const loadAnalytics = (): void => {
-          // GA4 — injected only after cookie consent (Session 2, 2026-06-14).
+          // GA4 — injected only after cookie consent.
           const GA_ID = "G-DQ7LYR6NF1";
           if (document.getElementById("gtag-script")) return; // guard double-load
           const s = document.createElement("script");
