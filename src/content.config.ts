@@ -194,7 +194,7 @@ const services = defineCollection({
     .object({
       title: z.string().min(1),
       blurb: z.string().min(1),
-      icon: z.string().optional(), // icon token / in-repo asset for the square block
+      icon: z.string().optional(), // name of the line icon shown above the title
       order: z.number().int(),
       visible: z.boolean().default(true)
     })

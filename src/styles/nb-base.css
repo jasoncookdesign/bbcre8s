@@ -505,7 +505,8 @@ a { color: inherit; text-decoration: none; }
 .thumb-wellness  { background: linear-gradient(135deg, #A07885 0%, #805868 50%, #C09898 100%); }
 .thumb-technology { background: linear-gradient(135deg, #5B7A9A 0%, #3B5A7A 50%, #7B9ABA 100%); }
 .portfolio-empty { grid-column: 1 / -1; text-align: center; color: var(--ink-faint); padding: var(--space-6) 0; font-family: var(--font-body); }
-@media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile-caption, .tile-category-chip { overflow-wrap: anywhere; }
 /* Phones keep two columns so the booking form is not buried under the reels. */
 @media (max-width: 480px) {
   .portfolio-section .container { padding: 0 var(--space-3); }
