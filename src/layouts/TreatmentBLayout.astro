@@ -1,13 +1,13 @@
 ---
 /*
-  TreatmentBLayout — neo-brutalist one-page shell.
-  Session 2 cutover (2026-06-14): now the canonical layout for bbcre8s.com.
+  TreatmentBLayout — the one-page site shell.
   Accepts `indexable` prop — false (default) emits noindex (for /v2 remnant
   and supporting pages); true emits standard index/follow for the root.
-  Fonts: Google Fonts (Space Grotesk + Manrope) kept per CEO decision.
+  Typefaces, icons, and the share image come from BrandHead.
 */
 import "@styles/nb-tokens.css";
 import "@styles/nb-base.css";
+import BrandHead from "@components/brand/BrandHead.astro";
 import NbHeader from "@components/nb/nav/NbHeader.astro";
 import NbFooter from "@components/nb/nav/NbFooter.astro";
 
@@ -20,7 +20,7 @@ interface Props {
 
 const siteUrl = import.meta.env.SITE ?? "https://bbcre8s.com";
 const {
-  title = "Bella B Creates — UGC · Travel · Events · Lifestyle",
+  title = "BB Cre8s — UGC · Travel · Events · Lifestyle",
   description = "Authentic, video-first UGC and event content that helps brands connect, engage, and convert — backed by 10+ years of real event production.",
   pathname,
   indexable = false,
@@ -35,20 +35,14 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#FAF3EE" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Display: Space Grotesk · Body: Manrope (Session 2: move to self-hosted) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <BrandHead />
     <meta name="robots" content={indexable ? "index, follow" : "noindex, nofollow"} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Bella B Creates" />
+    <meta property="og:site_name" content="BB Cre8s" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -78,7 +72,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
       </div>
     </div>
 
-    <!-- Cookie consent (GA loads only after Accept — wired in Session 2) -->
+    <!-- Cookie consent (GA loads only after Accept) -->
     <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
       <p class="cookie-title">Cookies, the honest kind.</p>
       <p class="cookie-text">
@@ -97,7 +91,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
       // wires behaviour onto elements already in the DOM.
 
       // §3 Portfolio filter chips — show/hide tiles; re-flag the first
-      // visible tile as featured (rose shadow), matching the mockup.
+      // visible tile as featured.
       function initPortfolioFilter(): void {
         const row = document.getElementById("filter-row");
         const grid = document.getElementById("portfolio-grid");
@@ -221,7 +215,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
         heroFrame?.addEventListener("click", openShowreel);
       }
 
-      // ---- Cookie consent (GA gated; wired in Session 2) ----
+      // ---- Cookie consent (GA gated) ----
       function initConsent(): void {
         const banner = document.getElementById("cookie-banner");
         if (!banner) return;
@@ -232,7 +226,7 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
           try { localStorage.setItem("bb-consent", v); } catch { /* ignore */ }
         };
         const loadAnalytics = (): void => {
-          // GA4 — injected only after cookie consent (Session 2, 2026-06-14).
+          // GA4 — injected only after cookie consent.
           const GA_ID = "G-DQ7LYR6NF1";
           if (document.getElementById("gtag-script")) return; // guard double-load
           const s = document.createElement("script");

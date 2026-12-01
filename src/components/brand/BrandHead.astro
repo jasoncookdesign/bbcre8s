@@ -1,0 +1,18 @@
+---
+/* Brand <head> tags shared by every page: typefaces, icons, and the share image. */
+const site = import.meta.env.SITE ?? "https://bbcre8s.com";
+const shareImage = new URL("/media/brand/share-card.png", site).toString();
+const shareAlt = "BB Cre8s gold seal. Production House: UGC, events, immersive experiences.";
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={shareAlt} />
+<meta name="twitter:image" content={shareImage} />
+<meta name="twitter:image:alt" content={shareAlt} />

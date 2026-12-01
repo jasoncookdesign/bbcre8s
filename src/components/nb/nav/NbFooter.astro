@@ -1,10 +1,9 @@
 ---
 /*
-  Treatment B (neo-brutalist) footer. Charcoal, rose top border.
+  Site footer. Deep bordeaux, gold top border.
   Social chips come from socialLinks in src/content/site.ts.
-  "Privacy Policy" → /privacy and "Links" → /links are ported in Session 2
-  (3d supporting pages); they resolve on that cutover.
 */
+import BrandLockup from "@components/brand/BrandLockup.astro";
 import { intakeFallback, getVisibleSocialLinks } from "@content/site";
 
 const email = intakeFallback.email ?? "info@bbcre8s.com";
@@ -27,7 +26,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand-col">
-        <span class="footer-logo">bb<span>cre8s</span></span>
+        <BrandLockup />
         <p class="footer-tag">
           Video-first UGC and event content for brands that want to connect, engage,
           and convert — backed by 10+ years of real event production.
@@ -55,7 +54,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-copy">&copy; {year} Bella B Creates. All rights reserved.</p>
+      <p class="footer-copy">&copy; {year} BB Cre8s. All rights reserved.</p>
       <nav class="footer-legal" aria-label="Legal">
         <a href="/privacy">Privacy Policy</a>
         <button type="button" class="link-reset" data-cookie-open>Cookie Settings</button>

@@ -1,34 +1,32 @@
 /* ============================================================
-   bbcre8s — Treatment B (Neo-Brutalist) DESIGN TOKENS
-   Single source of truth for the visual system;
-   maps 1:1 to knowledge/clients/bella-b-creates/design-system.md §2.
-   Imported once by TreatmentBLayout.astro (with nb-base.css).
-   Kept separate from the legacy src/styles/tokens.css (untouched
-   until the Session 2 legacy cutover).
+   BB Cre8s design tokens: the single source for color, type,
+   spacing, and lines. Imported by the site layout and /links.
    ============================================================ */
 :root {
   /* ── Brand palette ── */
-  --bg:               #FFFBF7;
-  --bg-strong:        #F7EAE4;
+  --bg:               #FAF3EE;
+  --bg-strong:        #F3E3D9;
   --accent:           #7A2238;       /* Bordeaux — primary accent */
   --accent-strong:    #5E1A2C;       /* hover / active bordeaux */
-  --accent-blush:     #F6DEE0;       /* Blush */
+  --accent-blush:     #E3ACB4;       /* Blush */
   --accent-blue:      #C6A15B;       /* Gold — decorative only */
-  --accent-blue-tint: #F0E4CC;       /* Gold tint — stats band bg */
-  --nb-charcoal:      #333333;       /* the structural "black" */
-  --ink:              #3A202B;
-  --ink-soft:         #6E4A52;
-  --ink-faint:        #9A7E84;
-  --accent-contrast:  #FBEEE6;       /* text on --accent backgrounds */
+  --accent-blue-tint: #F3E3D9;       /* Gold tint — stats band bg */
+  --nb-charcoal:      #4A1F2B;       /* structural lines (deep bordeaux) */
+  --ink:              #4A1F2B;
+  --ink-body:         rgba(74, 31, 43, 0.9);
+  --ink-soft:         #5C343F;
+  --ink-faint:        #7E626A;
+  --accent-contrast:  #FAF3EE;       /* text on --accent backgrounds */
   --accent-on-dark:   #E3ACB4;       /* accent-coloured text on dark surfaces (blush) */
   --ink-on-dark:      #FFFFFF;
   --ink-soft-on-dark: rgba(255, 255, 255, 0.70);
+  --line:             rgba(74, 31, 43, 0.28);
   --success:          #1D7F5F;
   --error:            #B23A48;       /* brand-aligned error red */
 
-  /* ── Typography — Space Grotesk display, Manrope body (self-hosted via Fontsource) ── */
-  --font-display: "Space Grotesk", "Archivo Black", "Helvetica Neue", sans-serif;
-  --font-body:    "Manrope", "Helvetica Neue", "Segoe UI", sans-serif;
+  /* ── Typography — Cinzel for wordmark and H1–H3, Jost for everything else ── */
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body:    "Jost", "Futura", "Helvetica Neue", sans-serif;
 
   --text-display: clamp(3.5rem, 8vw, 6rem);
   --text-h1:      clamp(2.25rem, 5vw, 3.5rem);
@@ -47,26 +45,21 @@
   --space-5: 2rem;
   --space-6: 3rem;
   --space-7: 4rem;
-  --space-8: 5.5rem;
+  --space-8: 6.5rem;
 
-  /* ── Radius — near-flat; chips rectangular ── */
-  --radius-sm:  4px;
-  --radius-md:  6px;
-  --radius-pill: 4px;
+  /* ── Radius — square corners ── */
+  --radius-sm:  0;
+  --radius-md:  0;
+  --radius-pill: 0;
 
-  /* ── Hard shadow system (zero-blur, offset, solid) ── */
-  --shadow-hard:      6px 6px 0 var(--nb-charcoal);
-  --shadow-hard-sm:   4px 4px 0 var(--nb-charcoal);
-  --shadow-hard-rose: 6px 6px 0 var(--accent);
-  --shadow-hard-blue: 6px 6px 0 var(--accent-blue);
-  --shadow-hard-lg:   8px 8px 0 var(--nb-charcoal);
+  /* ── Elevation: flat. Depth comes from gold hairlines and surface color. ── */
 
-  /* ── Border system ── */
-  --border-neo:        2.5px solid var(--nb-charcoal);
-  --border-neo-thick:  3.5px solid var(--nb-charcoal);
-  --border-neo-accent: 2.5px solid var(--accent);
-  --border-neo-blue:   2.5px solid var(--accent-blue);
-  --border-neo-white:  2.5px solid rgba(255, 255, 255, 0.60);
+  /* ── Border system — hairlines ── */
+  --border-neo:        1px solid var(--line);
+  --border-neo-thick:  1px solid var(--accent-blue);
+  --border-neo-accent: 1px solid var(--accent-blue);
+  --border-neo-blue:   1px solid var(--accent-blue);
+  --border-neo-white:  1px solid rgba(250, 243, 238, 0.55);
 
   /* ── Layout ── */
   --content-max:    72rem;

@@ -27,11 +27,6 @@ const hasMetrics = metrics.length > 0;
         <div class="stat-card">
           <div class="stat-label">{stat.label}</div>
           <div class="stat-value">{stat.value}</div>
-          {stat.value.includes("10+") && (
-            <div class="stat-sticker" aria-hidden="true">
-              <span class="sticker sticker-neg7">10+ YRS</span>
-            </div>
-          )}
         </div>
       ))}
     </div>
