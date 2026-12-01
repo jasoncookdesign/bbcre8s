@@ -6,11 +6,11 @@
 */
 import "@styles/nb-tokens.css";
 import BrandHead from "@components/brand/BrandHead.astro";
+import Icon from "@components/brand/Icon.astro";
 import BrandMark from "@components/brand/BrandMark.astro";
 import { getVisibleSocialLinks } from "@content/site";
 
 const socials = getVisibleSocialLinks();
-const socialIcon: Record<string, string> = { instagram: "📸", tiktok: "🎵", youtube: "▶️" };
 ---
 <html lang="en">
 <head>
@@ -40,7 +40,7 @@ img{display:block;max-width:100%;}
 .bio-tagline{margin-top:var(--space-3);font-size:var(--text-small);color:var(--ink);}
 .bio-links{display:flex;flex-direction:column;gap:var(--space-3);}
 .bio-link{display:flex;align-items:center;gap:var(--space-3);padding:1.1rem 1.25rem;background:var(--bg);border:var(--border-neo);font-family:var(--font-body);font-weight:600;font-size:var(--text-h4);color:var(--nb-charcoal);transition:transform var(--transition),box-shadow var(--transition),background var(--transition);}
-.bio-link .ico{width:1.6rem;text-align:center;flex-shrink:0;font-size:1.2rem;}
+.bio-link .ico{display:flex;justify-content:center;width:1.6rem;flex-shrink:0;}
 .bio-link .arrow{margin-left:auto;color:var(--ink-faint);font-weight:600;}
 .bio-link.primary{background:var(--accent);color:var(--accent-contrast);}
 .bio-link.primary .arrow{color:var(--accent-contrast);}
@@ -71,7 +71,8 @@ body .bio-handle{border:0;background:none;color:var(--accent-blue);letter-spacin
 body .bio-tagline{color:var(--accent-contrast);}
 body .bio-link{background:transparent;border:1px solid var(--accent-blue);color:var(--bg);font-weight:500;text-transform:uppercase;letter-spacing:0.12em;font-size:var(--text-small);}
 body .bio-link .arrow,body .bio-link.primary .arrow{color:var(--accent-blue);}
-body .bio-link .ico{filter:grayscale(1) sepia(0.55);}
+body .bio-link .ico{color:var(--accent-blue);}
+body .bio-link.primary .ico{color:var(--accent);}
 body .bio-link:hover{background:rgba(198,161,91,0.18);}
 body .bio-link.primary{background:var(--bg);color:var(--ink);}
 body .bio-link.primary .arrow{color:var(--accent);}
@@ -100,12 +101,12 @@ body .cb-accept,body .cb-decline{border:1px solid var(--accent);}
     </div>
 
     <nav class="bio-links" aria-label="Links">
-      <a class="bio-link primary" href="/#contact"><span class="ico" aria-hidden="true">📅</span> Book a Call <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="bio-link" href="/#portfolio"><span class="ico" aria-hidden="true">🎬</span> Watch the Reels <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="bio-link" href="/#services"><span class="ico" aria-hidden="true">📦</span> Services &amp; Rates <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="bio-link" href="mailto:info@bbcre8s.com"><span class="ico" aria-hidden="true">✉️</span> Email Me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="bio-link primary" href="/#contact"><span class="ico"><Icon name="calendar" /></span> Book a Call <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="bio-link" href="/#portfolio"><span class="ico"><Icon name="video" /></span> Watch the Reels <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="bio-link" href="/#services"><span class="ico"><Icon name="box" /></span> Services &amp; Rates <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="bio-link" href="mailto:info@bbcre8s.com"><span class="ico"><Icon name="mail" /></span> Email Me <span class="arrow" aria-hidden="true">→</span></a>
       {socials.map((link) => (
-        <a class="bio-link" href={link.href} target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">{socialIcon[link.id] ?? "🔗"}</span> {link.label} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="bio-link" href={link.href} target="_blank" rel="noopener noreferrer"><span class="ico"><Icon name={link.id} /></span> {link.label} <span class="arrow" aria-hidden="true">↗</span></a>
       ))}
     </nav>
 

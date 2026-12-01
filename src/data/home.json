@@ -6,12 +6,12 @@
       "subhead": "UGC • Travel • Events • Lifestyle",
       "outcome": "Authentic content that helps brands connect, engage, and convert.",
       "primaryCta": {
-        "label": "View Work",
-        "href": "#portfolio"
-      },
-      "secondaryCta": {
         "label": "Book Project",
         "href": "#contact"
+      },
+      "secondaryCta": {
+        "label": "View Work",
+        "href": "#portfolio"
       },
       "showreelLabel": "Watch Showreel",
       "reel": {
