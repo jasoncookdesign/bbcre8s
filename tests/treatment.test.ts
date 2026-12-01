@@ -35,3 +35,7 @@ test("the home page keeps its sections and actions", () => {
   assert.ok(hero.includes("Book Project") && hero.includes("View Work"));
   assert.match(html, /id="contact-form"[\s\S]*?type="submit"[\s\S]*?<\/form>/);
 });
+
+test("the large status numeral is centered with the rest of the page", () => {
+  assert.match(all, /\.error-code(,[^{}]+)?\{[^}]*margin(-inline|-left)?:[^;}]*auto/);
+});
