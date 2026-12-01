@@ -83,3 +83,30 @@ test("published source carries no private paths or working notes", () => {
     assert.doesNotMatch(text, /knowledge\/clients|Session \d|CEO decision|client-approved mockup/, file);
   }
 });
+
+test("phone hero text stays readable over the brightest possible photo", () => {
+  const scrim = declared(".hero-bg", "background")!;
+  // The minifier may write stops as rgba() or as 8-digit hex.
+  const stops = [
+    ...[...scrim.matchAll(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/g)].map((m) => [+m[1], +m[2], +m[3], +m[4]]),
+    ...[...scrim.matchAll(/#([0-9a-fA-F]{8})\b/g)].map((m) => [0, 2, 4, 6].map((i) => parseInt(m[1].slice(i, i + 2), 16))).map(([r, g, b, a]) => [r, g, b, a / 255]),
+  ];
+  assert.ok(stops.length >= 2, scrim);
+  for (const [r, g, b, a] of stops) {
+    const over = "#" + [r, g, b].map((c) => Math.round(a * c + (1 - a) * 255).toString(16).padStart(2, "0")).join("");
+    assert.ok(ratio(token("--accent-on-dark"), over) >= 4.5, `${scrim} gives ${over}`);
+  }
+});
+
+test("the error sticker, where present, is readable", (t) => {
+  if (!declared(".error-sticker", "color")) return t.skip("no sticker in this treatment");
+  assert.ok(ratio(color(declared(".error-sticker", "color"), "sticker text"), token("--accent")) >= 4.5);
+});
+
+test("the send button stands out from the contact section", () => {
+  assert.ok(ratio(background(".btn-primary-inv"), background(".contact-section")) >= 3);
+});
+
+test("secondary text is the brand ink at about 90 percent", () => {
+  assert.equal(token("--ink-soft").toLowerCase(), "#5c343f");
+});
