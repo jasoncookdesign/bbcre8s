@@ -1,1 +1,7 @@
-{ "name": "Brand One", "order": 10, "visible": false }
+{
+  "name": "Crafthouse Cocktails",
+  "src": "/media/uploads/crafthouse-cocktails-logo.png",
+  "url": "",
+  "order": 10,
+  "visible": true
+}
