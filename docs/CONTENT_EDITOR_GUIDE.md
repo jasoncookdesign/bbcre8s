@@ -33,10 +33,10 @@ One entry per video clip. Each entry has:
 One entry per service offering. Each has a title, blurb, icon, order, and visible flag. The icon is one of these names: `video`, `camera`, `calendar`, `plane`, `repeat`, `box`, `mail`, `instagram`, `tiktok`, `youtube`, or `star`. An unrecognized value shows the star.
 
 ### Testimonials
-Client quotes. Each has a quote, attribution, and a visible flag. Set `visible: false` to keep a quote in the system without showing it yet.
+Client quotes. Each has a quote, attribution, optional context (role and brand), an optional brand logo, and a visible flag. Reviews stack one per row: quote mark, quote, then the logo (or initials) with the name and context. Set `visible: false` to keep a quote in the system without showing it yet.
 
 ### Brand Logos
-Logos shown in the brand strip. Each has a name, order, and visible flag.
+Logos shown in the brand strip. Each has a name, a logo image, an optional website URL, order, and visible flag. Upload the image in the entry's logo field.
 
 ### Process
 How-I-work steps shown in the process section.
