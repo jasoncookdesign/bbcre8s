@@ -25,3 +25,9 @@ test("a tile's category label is its chip's label", () => {
     assert.equal(tile.label, chip?.label);
   }
 });
+
+test("a category with no visible reels shows no filter chip", () => {
+  for (const chip of chips.filter((c) => c.filter !== "all")) {
+    assert.ok(tiles.some((t) => t.category === chip.filter), `"${chip.label}" chip has no reels`);
+  }
+});

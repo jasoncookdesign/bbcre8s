@@ -22,7 +22,7 @@ Controls the top of the page: your eyebrow tagline, headline, subhead, outcome s
 ### Portfolio
 One entry per video clip. Each entry has:
 - **title** — clip title shown in the grid
-- **category** — must match one of your category entries (e.g. `travel`, `events`, `lifestyle`)
+- **category** — must match one of your category entries (e.g. `travel`, `events`, `lifestyle`). A category's filter button only shows once at least one visible reel uses it.
 - **video** — YouTube video ID and a caption
 - **order** — controls sort position (lower numbers appear first; use steps of 10)
 - **visible** — show or hide this clip on the live site

@@ -51,5 +51,5 @@ Run the tests with `npm test`. It builds the site first, then runs Node's built-
 ## Notes
 
 - Portfolio reels marked `placeholder` show a branded placeholder tile; mark a reel `ready` to show its YouTube thumbnail. With no hero showreel set, the hero shows a plain dark image and the Watch Showreel button is hidden.
-- Reels reference a category by its slug; a reel naming a category that does not exist fails the build.
+- Reels reference a category by its slug; a reel naming a category that does not exist fails the build. Categories with no visible reels get no filter chip.
 - Social profile links (Instagram, TikTok, YouTube) are set in `src/content/site.ts` and feed the footer and `/links`.
