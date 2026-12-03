@@ -52,6 +52,7 @@ Go to **https://bbcre8s.com/admin** → log in with GitHub → make changes → 
 
 - [ ] Open **Testimonials**
 - [ ] Add a new entry or edit an existing one
+- [ ] Optional: in **Brand logo**, pick the brand's logo from your uploads (shown beside the name; initials show if empty)
 - [ ] Set `visible: true` only for approved quotes
 
 ---
@@ -69,7 +70,8 @@ Go to **https://bbcre8s.com/admin** → log in with GitHub → make changes → 
 
 - [ ] Open **Brand Logos**
 - [ ] New entry → add name and order
-- [ ] Upload the logo image in the **Media** tab and reference it
+- [ ] Upload the logo in the entry's **Logo image** field (not the Assets tab), so it is saved with the entry
+- [ ] Leave **Brand website URL** empty or enter a full address starting with `https://`
 - [ ] Set `visible: true`
 
 ---

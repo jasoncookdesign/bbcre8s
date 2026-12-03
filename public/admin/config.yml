@@ -208,6 +208,7 @@ collections:
       - { label: "Quote", name: quote, widget: text }
       - { label: "Name / Attribution", name: attribution, widget: string }
       - { label: "Context (role, brand, or campaign — optional)", name: context, widget: string, required: false }
+      - { label: "Brand logo (optional)", name: logo, widget: image, required: false, hint: "Shown beside the name. Pick the brand's logo from your uploads; leave empty to show initials." }
       - { label: "Star rating (1–5, optional)", name: rating, widget: number, value_type: int, min: 1, max: 5, required: false }
       - { label: "Order", name: order, widget: number, value_type: int }
       - { label: "Visible", name: visible, widget: boolean, default: false }
