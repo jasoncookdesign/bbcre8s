@@ -55,6 +55,10 @@ const tiles = reels.map((reel) => {
     videoId: reel.data.video.id,
   };
 });
+
+// Only categories with at least one visible reel get a filter chip; an empty
+// category stays in the CMS and reappears once a reel uses it.
+const chipCategories = categories.filter((c) => tiles.some((t) => t.categoryId === c.id));
 ---
 
 <section class="portfolio-section" id="portfolio" aria-label="Featured work">
@@ -67,7 +71,7 @@ const tiles = reels.map((reel) => {
 
     <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category">
       <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
-      {categories.map((cat) => (
+      {chipCategories.map((cat) => (
         <button type="button" class="chip" data-filter={cat.id} aria-pressed="false">{cat.data.label}</button>
       ))}
     </div>
