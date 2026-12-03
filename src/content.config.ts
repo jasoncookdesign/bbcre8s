@@ -35,7 +35,7 @@
 
 import { defineCollection, reference, z } from "astro:content";
 import { file, glob } from "astro/loaders";
-import { optionalInt } from "./content/schema";
+import { optionalInt, optionalUrl } from "./content/schema";
 
 /* ---------------------------------------------------------------------------
    Shared building blocks
@@ -157,7 +157,7 @@ const brandLogos = defineCollection({
     .object({
       name: z.string().min(1), // brand name (also the logo alt text)
       src: z.string().optional(), // in-repo logo asset path; wordmark fallback if omitted
-      url: z.string().url().optional(),
+      url: optionalUrl(), // the CMS saves an empty field as ""
       order: z.number().int(),
       visible: z.boolean().default(true)
     })
@@ -175,6 +175,7 @@ const testimonials = defineCollection({
       quote: z.string().min(1),
       attribution: z.string().min(1),
       context: z.string().optional(), // role / brand / campaign
+      logo: z.string().optional(), // brand logo shown beside the name; initials if omitted
       rating: optionalInt((n) => n.min(1).max(5)),
       order: z.number().int(),
       // Hidden by default: a placeholder testimonial must be explicitly turned
